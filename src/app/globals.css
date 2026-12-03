@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Identidade inicial: grafite, branco e verde-esmeralda. --brand pode ser sobrescrita pela cor da empresa. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #059669;
+  --background: #f6f7f7;
+  --foreground: #1c2126;
+  --card: #ffffff;
+  --card-foreground: #1c2126;
+  --muted: #eef0f1;
+  --muted-foreground: #626b74;
+  --border: #e2e5e8;
+  --input: #d7dbdf;
+  --ring: color-mix(in oklab, var(--brand) 55%, transparent);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3b434b;
+  --success: #059669;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #2563eb;
+  /* paleta categórica validada (ordem fixa, daltonismo) — modo claro */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --chart-6: #008a17;
+  --chart-7: #6a4ce2;
+  --chart-8: #ec4647;
+  --chart-other: #9aa3ab;
+}
+
+.dark {
+  --brand: #10b981;
+  --background: #0e1113;
+  --foreground: #e5e8ea;
+  --card: #161a1d;
+  --card-foreground: #e5e8ea;
+  --muted: #1e2327;
+  --muted-foreground: #939ca5;
+  --border: #272d32;
+  --input: #323a40;
+  --sidebar: #121518;
+  --sidebar-foreground: #c3c9ce;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --chart-6: #0aac23;
+  --chart-7: #9887ef;
+  --chart-8: #eb6263;
+  --chart-other: #5d666e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  /* Grades sem grid-cols-* têm uma trilha implícita "auto", que cresce até a largura
+     mínima do conteúdo (tabelas) e estoura a tela no celular. Na camada base, qualquer
+     utilitário grid-cols-* continua tendo prioridade. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(10 12 14 / 0.45);
+    backdrop-filter: blur(2px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  main {
+    padding: 0 !important;
+  }
 }

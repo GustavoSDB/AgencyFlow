@@ -1,0 +1,12 @@
+# Nunca enviar arquivos com chaves ou dados locais para a Vercel
+.env*
+!.env.example
+.next
+.vercel
+node_modules
+coverage
+tests
+supabase/.temp
+supabase/.branches
+*.tsbuildinfo
+deploy
