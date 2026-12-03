@@ -18,6 +18,8 @@ export interface AppContext {
   organizations: Array<{ id: string; name: string; is_demo: boolean; role: Membership["role"] }>;
   perms: Set<Permission>;
   today: string;
+  /** Erro ao ler os vínculos (ex.: tabelas sem permissão na API). Só é preenchido sem organização. */
+  loadError?: string;
 }
 
 type MembershipWithOrg = Membership & { organizations: Organization };
@@ -29,7 +31,7 @@ async function loadContext(): Promise<AppContext | null> {
   } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const { data } = await supabase
+  const { data, error: membershipsError } = await supabase
     .from("memberships")
     .select("*, organizations(*)")
     .eq("user_id", user.id)
@@ -46,6 +48,7 @@ async function loadContext(): Promise<AppContext | null> {
       organizations: [],
       perms: new Set(),
       today: todayISO(),
+      loadError: membershipsError?.message,
     };
   }
 

@@ -16,6 +16,15 @@ export default async function OnboardingPage() {
           Criaremos um ambiente com categorias financeiras, departamentos, régua de cobrança e alertas já configurados. Você será o
           proprietário e poderá convidar sua equipe depois.
         </p>
+        {ctx.loadError && (
+          <div role="alert" className="mb-4 rounded-lg border border-danger/40 bg-danger/10 p-3 text-sm">
+            <p className="font-medium">Não foi possível ler as empresas vinculadas à sua conta.</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Detalhe técnico: {ctx.loadError}. Confira se o arquivo deploy/schema-completo.sql (que inclui as permissões da API) foi
+              executado por inteiro no SQL Editor do Supabase.
+            </p>
+          </div>
+        )}
         <OnboardingForm />
         <p className="mt-6 text-xs text-muted-foreground">
           Se você recebeu um convite, peça ao proprietário para reenviá-lo para {ctx.user.email}. Convites aceitos aparecem aqui
