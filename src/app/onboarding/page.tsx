@@ -6,7 +6,7 @@ export const metadata = { title: "Configurar empresa" };
 
 export default async function OnboardingPage() {
   const ctx = await getContext();
-  if (!ctx) redirect("/login");
+  if (!ctx) redirect("/auth/sair");
   if (ctx.org) redirect("/");
   return (
     <div className="flex min-h-screen items-center justify-center px-4">

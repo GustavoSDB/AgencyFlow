@@ -83,7 +83,7 @@ export const getContext = cache(loadContext);
 /** Para páginas: redireciona para login/onboarding quando necessário. */
 export async function requireContext(perm?: Permission): Promise<AppContext> {
   const ctx = await getContext();
-  if (!ctx) redirect("/login");
+  if (!ctx) redirect("/auth/sair");
   if (!ctx.org) redirect("/onboarding");
   if (perm && !ctx.perms.has(perm)) redirect(`/sem-acesso?perm=${encodeURIComponent(perm)}`);
   return ctx;
