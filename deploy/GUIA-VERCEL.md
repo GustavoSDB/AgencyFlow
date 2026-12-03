@@ -1,6 +1,6 @@
 # Colocar o AgencyFlow no ar de graça (Vercel + Supabase)
 
-Tempo estimado: 30 a 40 minutos. Custo: R$ 0.
+Tempo estimado: 30 a 40 minutos. Custo: R$ 0. Caminho: GitHub (repositório privado) → Vercel.
 
 Você vai precisar de três arquivos desta pasta do projeto:
 - `deploy/schema-completo.sql`: cria todas as tabelas no banco.
@@ -31,34 +31,42 @@ Você vai precisar de três arquivos desta pasta do projeto:
 
 ---
 
-## Parte 2 — Publicar na Vercel
+## Parte 2 — Enviar o código para o GitHub
 
-1. Crie uma conta em **https://vercel.com**, plano **Hobby** (grátis).
-2. Abra o PowerShell **dentro da pasta `agencyflow`** e faça login. O navegador abre para você confirmar:
+O código já está salvo em um commit na branch `main`. Os arquivos `.env` (chaves e senhas) ficam de fora pelo `.gitignore`.
+
+1. Em **https://github.com/new**, crie o repositório:
+   - **Repository name:** `agencyflow`
+   - Marque **Private**. O código não deve ficar público.
+   - **Não** marque *Add a README*, *.gitignore* nem *license*. O repositório precisa nascer vazio.
+   - Clique em **Create repository**.
+2. No PowerShell, dentro da pasta `agencyflow`, envie o código. Troque `SEU_USUARIO` pelo seu usuário do GitHub:
    ```powershell
-   npx vercel login
+   git remote add origin https://github.com/SEU_USUARIO/agencyflow.git
    ```
-3. Crie o projeto na Vercel, ainda sem publicar:
    ```powershell
-   npx vercel link
+   git push -u origin main
    ```
-   Responda às perguntas assim:
-   - *Set up …?* → **Y**
-   - *Which scope?* → a sua conta
-   - *Link to existing project?* → **N**
-   - *Project name?* → `agencyflow`, ou outro nome livre. O endereço será `https://NOME.vercel.app`.
-4. Volte ao `.env.vercel` e preencha `NEXT_PUBLIC_SITE_URL` com esse endereço, por exemplo `https://agencyflow.vercel.app`.
-5. Cadastre as variáveis:
-   1. No site da Vercel, abra o projeto e vá em **Settings → Environment Variables**.
-   2. Abra o arquivo `.env.vercel` no Bloco de Notas, copie as linhas `NOME=valor` (sem os comentários com `#`) e cole no primeiro campo **Key**. A Vercel separa todas as variáveis sozinha.
-   3. Marque o ambiente **Production** e clique em **Save**.
-6. Publique:
-   ```powershell
-   npx vercel --prod
-   ```
-   Ao final aparece o endereço de produção. Se ele for diferente do que você pôs em `NEXT_PUBLIC_SITE_URL`:
-   1. Corrija a variável na Vercel.
-   2. Rode `npx vercel --prod` de novo.
+   Na primeira vez, abre uma janela do GitHub para você autorizar. Depois do push, recarregue a página do repositório: os arquivos devem aparecer.
+
+## Parte 2B — Importar na Vercel
+
+1. Na Vercel, abra **Add New → Project** e clique em **GitHub**. Autorize a Vercel a acessar o repositório `agencyflow`; pode liberar só esse.
+2. Clique em **Import** ao lado de `agencyflow`.
+3. Na tela de configuração:
+   - **Project Name:** `agencyflow`. O endereço será `https://agencyflow.vercel.app`, ou parecido, se o nome estiver ocupado.
+   - **Framework Preset:** *Next.js* (detectado sozinho).
+   - **Root Directory:** deixe `./`.
+4. Prepare as variáveis:
+   1. Antes de colar, preencha `NEXT_PUBLIC_SITE_URL` no `.env.vercel` com o endereço que você espera, por exemplo `https://agencyflow.vercel.app`.
+   2. Abra **Environment Variables**, copie as linhas `NOME=valor` do `.env.vercel` (sem os comentários com `#`) e cole no campo **Key**. A Vercel separa todas sozinha.
+5. Clique em **Deploy** e espere de 2 a 4 minutos.
+6. Confira o endereço:
+   1. Ao terminar, clique em **Continue to Dashboard** e veja o endereço em **Domains**.
+   2. Se for diferente do que você colocou em `NEXT_PUBLIC_SITE_URL`, corrija em **Settings → Environment Variables**.
+   3. Depois vá em **Deployments → ⋯ → Redeploy**.
+
+A partir daí, **cada `git push` para a `main` publica uma versão nova automaticamente.**
 
 ---
 
@@ -105,11 +113,17 @@ No celular, abra o endereço no navegador e escolha **"Adicionar à tela inicial
 
 ## Atualizar o sistema depois de uma mudança
 
-Dentro da pasta `agencyflow`, rode:
+Salve as mudanças e envie para o GitHub. A Vercel publica sozinha:
 ```powershell
-npx vercel --prod
+git add -A
 ```
-Se a mudança incluir uma migração nova em `supabase/migrations`, rode o conteúdo dela no **SQL Editor** do Supabase **antes** de publicar.
+```powershell
+git commit -m "Descreva a mudança"
+```
+```powershell
+git push
+```
+Se a mudança incluir uma migração nova em `supabase/migrations`, rode o conteúdo dela no **SQL Editor** do Supabase **antes** do push.
 
 ## Se algo der errado
 
